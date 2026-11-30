@@ -7,7 +7,7 @@ const projects = [
     alt: 'Rekam Medis Digital',
     tags: ['vue.js', 'Node.js', 'Laravel', 'MySQL'],
     title: 'Rekam Medis dan Invoice Digital',
-    desc: 'Rekam Medis dan Invoice digital klinik hewan, yang dapat mencatat mulai beberapa pemeriksaan (pemeriksaan disertai upload dan simpan dokumen/foto hasil pemeriksaan), tindakan/layanan, resep serta tagihan. Lalu sistem juga disertai manajemen data pemilik dan pasien, juga manajemen operasional klinik. terdapat dashboard admin menggunakan chart.js yang dapat melihat statistik data pasien maupun operasional klinik. Web ini responsive baik untuk mobile phone, tablet dan pc.',
+    desc: 'Rekam Medis dan Invoice digital klinik hewan, yang dapat mencatat mulai beberapa pemeriksaan. Lalu sistem juga disertai manajemen data pemilik dan pasien, juga manajemen operasional klinik. Web ini responsive baik untuk mobile phone, tablet dan pc.',
     links: [
       { href: 'https://k-oneanimalcare.web.id', label: 'Live Demo', icon: 'external' },
     ],
@@ -17,7 +17,7 @@ const projects = [
     alt: 'Sistem Manajemen Data LPPM',
     tags: ['Laravel', 'MySQL'],
     title: 'Sistem Manajemen Data LPPM',
-    desc: 'Website untuk manajemen data Lembaga Penelitian kampus Telkom University Surabaya, data yang dikelola meliputi data Abdimas (Pengabdian Masyarakat), Penelitian, Publikasi dan Kekayaan Intelektual. Memiliki fitur import, export excel, serta filter table. dapat converting juga dari table web ke csv, excel, pdf, word maupun cetak langsung',
+    desc: 'Website untuk manajemen data Lembaga Penelitian & Pengabdian kampus Telkom University Surabaya. Memiliki fitur import, export excel, serta filter table. dapat converting juga dari table web ke csv, excel, pdf, word maupun cetak langsung.',
     links: [],
   },
   {

@@ -4,7 +4,7 @@
    one scroll-reveal sequence, hover motion on interactive elements only.
    ======================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap");
 
 :root {
   /* Palette */
@@ -17,8 +17,9 @@
   --border: #24262f;
 
   /* Typography */
-  --font-display: 'Space Grotesk', sans-serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body:
+    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   /* Spacing */
   --container-width: 1080px;
@@ -169,7 +170,9 @@ img {
   background: var(--ink);
   margin: 5px 0;
   border-radius: 2px;
-  transition: transform var(--transition-base), opacity var(--transition-base);
+  transition:
+    transform var(--transition-base),
+    opacity var(--transition-base);
 }
 
 /* Buttons */
@@ -490,7 +493,9 @@ img {
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   overflow: hidden;
-  transition: transform var(--transition-base), border-color var(--transition-base);
+  transition:
+    transform var(--transition-base),
+    border-color var(--transition-base);
 }
 
 .project-card:hover {
@@ -715,8 +720,13 @@ img {
 
 /* Animations */
 @keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.6; }
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
 }
 
 /* Scroll reveal: sections are visible by default, with a subtle lift animation
@@ -724,7 +734,9 @@ img {
 .reveal {
   opacity: 1;
   transform: translateY(0);
-  transition: transform var(--transition-base), opacity var(--transition-base);
+  transition:
+    transform var(--transition-base),
+    opacity var(--transition-base);
 }
 
 .reveal.active {
@@ -757,6 +769,7 @@ img {
 @media (max-width: 600px) {
   .projects-scroll-wrap .project-card {
     width: 280px;
+    height: 520px;
   }
   .project-thumb {
     height: 180px;
