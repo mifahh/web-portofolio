@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { useEffect } from 'react';
 
 const projects = [
   {
@@ -57,6 +58,64 @@ const icons: Record<string, React.ReactNode> = {
 };
 
 export default function Projects() {
+  // Pin section Projects di layar saat discroll, lalu geser kartu kanan → kiri.
+  // Section tetap menempel sampai scroll horizontal mencapai ujung (semua kartu tampil).
+  useEffect(() => {
+    const wrap = document.querySelector<HTMLElement>('.projects-scroll-wrap');
+    const track = document.querySelector<HTMLElement>('.projects-track');
+    const stage = document.querySelector<HTMLElement>('.projects-pin-stage');
+    const spacer = document.querySelector<HTMLElement>('.projects-pin-spacer');
+    if (!wrap || !track || !stage || !spacer) return undefined;
+
+    let pinStart = 0;
+    let maxScroll = 0;
+    let ticking = false;
+
+    const measure = () => {
+      // Tangkap posisi dokumen asli (belum pernah menempel)
+      pinStart = window.scrollY + stage.getBoundingClientRect().top;
+      maxScroll = Math.max(track.scrollWidth - wrap.clientWidth, 0);
+      // Spacer = 1 viewport + jarak scroll horizontal penuh,
+      // agar stage menempel tepat sampai semua kartu tergeser ke ujung.
+      spacer.style.height = maxScroll > 0
+        ? `${window.innerHeight + maxScroll}px`
+        : '0';
+      update();
+    };
+
+    const update = () => {
+      if (maxScroll === 0) {
+        wrap.scrollLeft = 0;
+        ticking = false;
+        return;
+      }
+      const progress = Math.min(
+        Math.max((window.scrollY - pinStart) / maxScroll, 0),
+        1,
+      );
+      wrap.scrollLeft = progress * maxScroll;
+      ticking = false;
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        requestAnimationFrame(update);
+        ticking = true;
+      }
+    };
+
+    measure();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', measure, { passive: true });
+    window.addEventListener('load', measure, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', measure);
+      window.removeEventListener('load', measure);
+      spacer.style.height = '';
+    };
+  }, []);
+
   return (
     <section className="projects" id="projects">
       <div className="container">
@@ -73,41 +132,47 @@ export default function Projects() {
           </p>
         </motion.div>
 
-        <div className="projects-grid">
-          {projects.map((project, index) => (
-            <motion.div
-              className="project-card reveal"
-              key={project.title}
-              whileInView={{ opacity: 1, y: 0 }}
-              initial={{ opacity: 0, y: 20 }}
-              transition={{ duration: 0.5, delay: index * 0.08 }}
-            >
-              <div className="project-thumb">
-                <img src={project.image} alt={project.alt} />
+        <div className="projects-pin-spacer">
+          <div className="projects-pin-stage">
+            <div className="projects-scroll-wrap">
+              <div className="projects-track">
+                {projects.map((project, index) => (
+                  <motion.div
+                    className="project-card reveal"
+                    key={project.title}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    initial={{ opacity: 0, y: 20 }}
+                    transition={{ duration: 0.5, delay: index * 0.08 }}
+                  >
+                    <div className="project-thumb">
+                      <img src={project.image} alt={project.alt} />
+                    </div>
+                    <div className="project-body">
+                      <div className="project-tags">
+                        {project.tags.map((tag) => (
+                          <span className="project-tag" key={tag}>
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                      <h3>{project.title}</h3>
+                      <p>{project.desc}</p>
+                      {project.links.length > 0 && (
+                        <div className="project-links">
+                          {project.links.map((link) => (
+                            <a href={link.href} className="project-link" key={link.label} target="_blank" rel="noopener noreferrer">
+                              {icons[link.icon]}
+                              {link.label}
+                            </a>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </motion.div>
+                ))}
               </div>
-              <div className="project-body">
-                <div className="project-tags">
-                  {project.tags.map((tag) => (
-                    <span className="project-tag" key={tag}>
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <h3>{project.title}</h3>
-                <p>{project.desc}</p>
-                {project.links.length > 0 && (
-                  <div className="project-links">
-                    {project.links.map((link) => (
-                      <a href={link.href} className="project-link" key={link.label} target="_blank" rel="noopener noreferrer">
-                        {icons[link.icon]}
-                        {link.label}
-                      </a>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </motion.div>
-          ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>

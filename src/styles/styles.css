@@ -439,11 +439,47 @@ img {
   padding: var(--section-padding);
 }
 
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+/* Projects horizontal scroll (pin di layar saat discroll, kartu bergeser kanan → kiri) */
+.projects-pin-spacer {
+  /* Tinggi diatur secara dinamis via JS: 100vh + maxScroll */
+}
+
+.projects-pin-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.projects-scroll-wrap {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  width: 100%;
+}
+
+.projects-scroll-wrap::-webkit-scrollbar {
+  display: none;
+}
+
+.projects-track {
+  display: flex;
   gap: 32px;
-  margin-top: 56px;
+  flex-wrap: nowrap;
+  min-width: -moz-max-content;
+  min-width: max-content;
+  padding: 0 24px;
+}
+
+.projects-scroll-wrap .project-card {
+  flex: 0 0 auto;
+  width: 340px;
+}
+
+.projects-scroll-wrap .project-card:hover {
+  transform: translateY(-4px);
 }
 
 .project-card {
@@ -486,7 +522,7 @@ img {
   flex-direction: column;
   gap: 12px;
   flex: 1;
-  justify-content: space-between;
+  justify-content: flex-start;
 }
 
 .project-tags {
@@ -716,14 +752,11 @@ img {
   .contact-wrapper {
     grid-template-columns: 1fr;
   }
-  .projects-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }
 
 @media (max-width: 600px) {
-  .projects-grid {
-    grid-template-columns: 1fr;
+  .projects-scroll-wrap .project-card {
+    width: 280px;
   }
   .project-thumb {
     height: 180px;
