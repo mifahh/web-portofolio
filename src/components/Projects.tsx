@@ -3,6 +3,17 @@ import { useEffect } from 'react';
 
 const projects = [
   {
+    image: 'assets/project-demo-animeChat.png',
+    alt: 'Demo Anime Chat',
+    tags: ['vue.js', 'pinia', 'tailwindcss', 'typescript'],
+    title: 'Demo Anime Chat',
+    desc: 'Sebuah demo chat yang bertema anime dengan referensi desain mengambil dari sakuga VFX. Terdapat fitur login yang pasti berhasil, juga username yang selalu diingat melalui pinia dengan mengambil nama sebelum @ pada email.',
+    links: [
+      { href: 'https://github.com/mifahh/Porto-demo-chat', label: 'Source Code', icon: 'github' },
+      { href: 'https://mifahh.github.io/Porto-demo-chat/', label: 'Live Demo', icon: 'external' },
+    ],
+  },
+  {
     image: 'assets/project-rekam-medis.png',
     alt: 'Rekam Medis Digital',
     tags: ['vue.js', 'Node.js', 'Laravel', 'MySQL'],
