@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 
 const projects = [
   {
-    image: 'assets/project-demo-anime-chat.png',
+    image: 'assets/project-demo-animeChat.png',
     alt: 'Demo Anime Chat',
     tags: ['vue.js', 'pinia', 'tailwindcss', 'typescript'],
     title: 'Demo Anime Chat',
